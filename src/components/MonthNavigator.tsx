@@ -22,9 +22,9 @@ export const MonthNavigator: React.FC<MonthNavigatorProps> = ({
   onOpenVacation,
 }) => {
   return (
-    <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+    <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-4">
       {/* Month Navigator */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 w-full md:w-auto sm:justify-between md:justify-start min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 w-full lg:w-auto sm:justify-between lg:justify-start min-w-0">
         <div className="flex items-center justify-between sm:justify-start gap-1 w-full sm:w-auto min-w-0">
           <button
             onClick={onPrevMonth}
@@ -58,10 +58,10 @@ export const MonthNavigator: React.FC<MonthNavigatorProps> = ({
       </div>
 
       {/* Action Buttons: Distribuir dias restantes & Marcar férias */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
         <button
           onClick={onOpenVacation}
-          className="flex-1 md:flex-none px-3.5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+          className="flex-1 lg:flex-none px-3.5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
           title="Marcar férias para um intervalo de datas"
         >
           <Palmtree className="w-4 h-4 text-amber-600" />
@@ -70,7 +70,7 @@ export const MonthNavigator: React.FC<MonthNavigatorProps> = ({
 
         <button
           onClick={onOpenPlan}
-          className="flex-1 md:flex-none px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-md shadow-indigo-100 active:scale-[0.98]"
+          className="flex-1 lg:flex-none px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-md shadow-indigo-100 active:scale-[0.98]"
           title="Distribuir dias restantes até ao fim do semestre"
         >
           <Sparkles className="w-4 h-4" />
