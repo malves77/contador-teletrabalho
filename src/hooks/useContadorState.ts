@@ -148,6 +148,29 @@ export function useContadorState(options: UseContadorStateOptions = {}) {
     }
   }, [runAutoClose])
 
+  // Antes de exportar o relatório: processa as semanas pendentes com as regras atuais
+  // e devolve os dados já fechados (também os aplica ao estado e ao armazenamento).
+  const prepareReportData = useCallback(() => {
+    const now = fixedToday || getTodayLisbon()
+    const result = processAutoCloseWeeks({
+      today: now,
+      records,
+      settings,
+      closedWeeks,
+      firstUsedWeekKey,
+    })
+    if (now !== today) setToday(now)
+    if (result.newlyClosedWeeks.length > 0) {
+      setRecords(result.updatedRecords)
+      setClosedWeeks(result.updatedClosedWeeks)
+      if (result.summaryMessage) setAutoCloseNotification(result.summaryMessage)
+    }
+    if (result.effectiveFirstUsedWeekKey !== firstUsedWeekKey) {
+      setFirstUsedWeekKey(result.effectiveFirstUsedWeekKey)
+    }
+    return { today: now, records: result.updatedRecords, settings }
+  }, [fixedToday, today, records, settings, closedWeeks, firstUsedWeekKey])
+
   // Calculate balance metrics for the currently selected semester
   const balance = useMemo(() => {
     return calculateSemesterBalance(currentSemester, records, settings, today)
@@ -409,6 +432,7 @@ export function useContadorState(options: UseContadorStateOptions = {}) {
     autoCloseNotification,
     dismissAutoCloseNotification,
     runAutoClose,
+    prepareReportData,
     replaceAllData,
     // Actions
     setMonth,

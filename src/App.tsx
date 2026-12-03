@@ -13,6 +13,13 @@ import { SettingsModal } from './components/SettingsModal'
 import { ConfirmDialog } from './components/ConfirmDialog'
 import { UpdatePrompt } from './components/UpdatePrompt'
 import { useContadorState } from './hooks/useContadorState'
+import {
+  buildReportCsv,
+  buildReportRows,
+  downloadTextFile,
+  isReportAvailable,
+  reportFileName,
+} from './utils/report'
 
 export function App() {
   const {
@@ -40,6 +47,7 @@ export function App() {
     closedWeeks,
     firstUsedWeekKey,
     replaceAllData,
+    prepareReportData,
   } = useContadorState()
 
   const [importNotice, setImportNotice] = useState<string | null>(null)
@@ -70,6 +78,16 @@ export function App() {
   const currentSemesterInitial = settings.initialBalances[currentSemester.key]
   const hasInitialBalance = !!(currentSemesterInitial && currentSemesterInitial.enabled)
 
+  // Exportar relatório CSV do semestre selecionado (funciona offline)
+  const handleExportReport = () => {
+    const data = prepareReportData()
+    const fileName = reportFileName(currentSemester, data.today)
+    if (!fileName) return
+    const rows = buildReportRows(currentSemester, data.records, data.settings, data.today)
+    downloadTextFile(buildReportCsv(rows), fileName, 'text/csv;charset=utf-8')
+    setImportNotice(`Relatório exportado · ${fileName}`)
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       {/* 1. Header with Semester Selector & Settings */}
@@ -81,6 +99,9 @@ export function App() {
           setSettingsKey((k) => k + 1)
           setIsSettingsModalOpen(true)
         }}
+        onExportReport={handleExportReport}
+        reportDisabled={!isReportAvailable(currentSemester, today)}
+        reportDisabledReason="Este semestre ainda não começou, por isso ainda não existem dias decorridos para exportar."
       />
 
       {/* Main Content Area */}
